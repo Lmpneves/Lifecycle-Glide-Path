@@ -7,7 +7,7 @@ The app lets the user change the two glide-path settings (final equity weight an
 and compares the result with the product's own settings, a 60/40 portfolio and world equity, from
 January 1997 to December 2025.
 
-- **Live app:** [to be added]
+- **Live app:** https://lifecycle-glide-path.streamlit.app
 - **Notebook:** `FM_notebook.ipynb` in this repository (the source of every calculation)
 
 ## What the app shows

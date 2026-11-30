@@ -464,6 +464,6 @@ with st.expander("How this is calculated"):
 st.caption("Past performance does not guarantee future results. The backtest uses funds that still exist "
            "today, and it cannot capture every cost a real investor pays. For education only; not "
            "investment advice.")
-REPO_URL = None  # GitHub repository URL, added once the repository exists
+REPO_URL = "https://github.com/Lmpneves/Lifecycle-Glide-Path"  # GitHub repository with the source code
 st.caption((f"Source code: [GitHub]({REPO_URL})" if REPO_URL else "Source code: to be added")
            + " · Built with AI coding assistance (Claude Code).")
