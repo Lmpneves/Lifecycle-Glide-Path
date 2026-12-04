@@ -18,7 +18,7 @@ January 1997 to December 2025.
 - A saver investing $500 a month: final pot, money-weighted return (IRR), worst 12-month loss
 
 ## Data
-Downloaded live when the app starts (no data files): monthly prices of Vanguard index funds from Yahoo
+Downloaded live when the app starts (no data files): monthly prices of Vanguard funds from Yahoo
 Finance through `yfinance` (VTSMX, VGTSX, VFISX, VBMFX), and the 3-month T-bill rate (TB3MS) from FRED.
 
 ## Run it locally
@@ -39,5 +39,5 @@ running both on the same data: every monthly return, weight and value, the measu
 results are identical.
 
 ## AI use
-Built with AI coding assistance (Claude Code). The group reviewed the code and checked the app's results
-against the notebook as described above.
+Claude Code (Anthropic) assisted with the Python coding and the development of this app. The group
+reviewed the code section by section and checked the app's results against the notebook as described above.

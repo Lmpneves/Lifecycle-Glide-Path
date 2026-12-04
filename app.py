@@ -19,7 +19,7 @@ START_DATE = "1997-01-01"   # first monthly return: January 1997
 END_DATE = "2025-12-31"     # last monthly return: December 2025 (the target date is the end of 2025)
 
 TICKERS = {
-    "us": "VTSMX",           # Vanguard Total Stock Market Index (US equity)
+    "us": "VTSMX",           # Vanguard Morningstar Total Stock Market Index (US equity)
     "intl": "VGTSX",         # Vanguard Total International Stock Index (international equity)
     "bonds": "VFISX",        # Vanguard Short-Term Treasury (strategy's bonds)
     "bonds_60_40": "VBMFX",  # Vanguard Total Bond Market Index (bonds of the 60/40 benchmark)
@@ -433,7 +433,9 @@ for col in saver_table.columns:
         shown[col] = saver_table[col].map(lambda x: f"{x:.2%}")
     elif col != "Window end":
         shown[col] = saver_table[col].map(lambda x: f"-${-x:,.0f}" if x < 0 else f"${x:,.0f}")
-st.dataframe(shown, width="stretch")
+# Fixed width for the row labels: otherwise the column keeps the width of the first, shorter labels
+# after a slider move and cuts off "Strategy (your settings)".
+st.dataframe(shown, width="stretch", column_config={"_index": st.column_config.Column(width="large")})
 
 fig = go.Figure()
 for name, pot in savers.items():
@@ -451,7 +453,7 @@ st.plotly_chart(fig, width="stretch")
 # ---- Assumptions, disclaimer, footer -----------------------------------------------------------------
 with st.expander("How this is calculated"):
     st.markdown(
-        "Monthly data from Yahoo Finance (Vanguard index funds, adjusted for dividends) and FRED (3-month "
+        "Monthly data from Yahoo Finance (Vanguard funds, adjusted for dividends) and FRED (3-month "
         "T-bill, lagged one month). Rebalanced every January, with weights drifting in between. Costs are "
         f"{COST_RATE * 1e4:.0f} bps × two-way turnover, and the strategy also pays a {MGMT_FEE:.2%} yearly fee. "
         "Average return = 12 × mean monthly return; volatility = √12 × standard deviation; the Sharpe ratio "
@@ -466,4 +468,4 @@ st.caption("Past performance does not guarantee future results. The backtest use
            "investment advice.")
 REPO_URL = "https://github.com/Lmpneves/Lifecycle-Glide-Path"  # GitHub repository with the source code
 st.caption((f"Source code: [GitHub]({REPO_URL})" if REPO_URL else "Source code: to be added")
-           + " · Built with AI coding assistance (Claude Code).")
+           + " · Claude Code (Anthropic) assisted with the Python coding and the development of this app.")
